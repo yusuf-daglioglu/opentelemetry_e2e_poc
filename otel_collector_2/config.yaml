@@ -1,0 +1,42 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4319
+      http:
+        endpoint: 0.0.0.0:4320
+
+processors:
+  batch:
+
+exporters:
+
+  file/metrics:
+    path: ./otel_collector_2_exported_data/otel_metrics.json
+    format: json
+
+  file/logs:
+    path: ./otel_collector_2_exported_data/otel_logs.json
+    format: json
+
+  file/traces:
+    path: ./otel_collector_2_exported_data/otel_traces.json
+    format: json
+
+service:
+  telemetry:
+    metrics:
+      level: none
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file/traces]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file/metrics]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file/logs]

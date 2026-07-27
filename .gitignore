@@ -1,0 +1,17 @@
+# Logs and exported data
+/logs/
+/otel_collector_2_exported_data/
+
+# Java build output
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
